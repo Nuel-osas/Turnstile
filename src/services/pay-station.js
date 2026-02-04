@@ -157,14 +157,21 @@ export async function payForAccess(stationId) {
     tx.transferObjects([capability], tx.pure.address(getCurrentAddress()));
 
     const result = await signAndExecuteTransaction(tx, suiClient);
+    console.log('payForAccess result:', JSON.stringify(result, null, 2));
 
     // Extract created capability ID from transaction effects
     const createdObjects = result.effects?.created || [];
+    console.log('payForAccess created objects:', JSON.stringify(createdObjects, null, 2));
     const capabilityObj = createdObjects.find(obj => obj.owner?.AddressOwner);
-    const capabilityId = capabilityObj?.reference?.objectId;
+    let capabilityId = capabilityObj?.reference?.objectId;
+
+    // Fallback: query on-chain if effects parsing didn't find the capability
+    if (!capabilityId) {
+        capabilityId = await findCapabilityForStation(stationId, getCurrentAddress());
+    }
 
     if (!capabilityId) {
-        throw new Error('Subscription payment succeeded but capability was not created. Check transaction: ' + result.digest);
+        throw new Error('Subscription payment succeeded but capability was not found. Check transaction: ' + result.digest);
     }
 
     return {
