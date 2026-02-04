@@ -164,11 +164,12 @@ export async function signAndExecuteTransaction(transaction, suiClient) {
             account: currentAccount,
             chain: 'sui:mainnet',
         });
-    
-    // Wait for transaction to be confirmed
-    await suiClient.waitForTransaction({
+
+    // Wait for transaction and fetch full response with effects
+    const txResponse = await suiClient.waitForTransaction({
         digest: result.digest,
+        options: { showEffects: true },
     });
-    
-    return result;
+
+    return txResponse;
 }

@@ -42,9 +42,9 @@ export async function createPayStation(beneficiary, priceInSUI) {
     for (const obj of createdObjects) {
         const objId = obj.reference.objectId;
         // Station is shared, ticket is owned
-        if (obj.owner === 'Shared') {
+        if (obj.owner?.Shared) {
             stationId = objId;
-        } else {
+        } else if (obj.owner?.AddressOwner) {
             ticketId = objId;
         }
     }
@@ -158,7 +158,7 @@ export async function payForAccess(stationId) {
 
     const result = await signAndExecuteTransaction(tx, suiClient);
 
-    // Extract created capability ID
+    // Extract created capability ID from transaction effects
     const createdObjects = result.effects?.created || [];
     const capabilityObj = createdObjects.find(obj => obj.owner?.AddressOwner);
     const capabilityId = capabilityObj?.reference?.objectId;

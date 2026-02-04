@@ -44,6 +44,7 @@
         <main class="tab-content">
             <!-- SHARE TAB -->
             <section id="tab-share" class="tab-panel">
+                <p class="tab-hint">Create pay-gated channels and upload encrypted files. Subscribers pay in SUI to access your content.</p>
                 <!-- Create Channel (collapsible) -->
                 <button id="toggleCreateChannelBtn" class="btn btn-primary">+ New Channel</button>
                 <div id="createChannelForm" class="card card-narrow" style="display: none; margin-top: 12px;">
@@ -73,6 +74,7 @@
 
             <!-- ACCESS TAB -->
             <section id="tab-access" class="tab-panel active">
+                <p class="tab-hint">Access encrypted files by entering a Walrus file ID or opening a shared .json file. You'll be prompted to subscribe if needed.</p>
                 <!-- Manual access options (hidden by default, toggled via buttons) -->
                 <div class="btn-group">
                     <button id="toggleWalrusAccessBtn" class="btn btn-primary btn-sm">Walrus File &#9650;</button>
@@ -127,7 +129,7 @@
         <!-- Footer -->
         <footer class="footer">
             <p>Powered by <a href="https://seal-docs.wal.app/" target="_blank">Seal</a> &
-            <a href="https://docs.walrus.site/" target="_blank">Walrus</a></p>
+            <a href="https://docs.wal.app/" target="_blank">Walrus</a></p>
         </footer>
     </div>
 

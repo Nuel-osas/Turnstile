@@ -401,12 +401,15 @@ select.input {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
     margin-bottom: 10px;
 }
 
 .channel-actions {
     display: flex;
     gap: 8px;
+    flex-wrap: wrap;
 }
 
 .channel-id,
@@ -446,6 +449,12 @@ select.input {
     margin-top: 5px;
     font-size: 0.875rem;
     color: var(--text-muted);
+}
+
+.tab-hint {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
 }
 
 /* Footer */
@@ -601,6 +610,7 @@ select.input {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
 }
 
@@ -627,6 +637,7 @@ select.input {
 .blob-item-actions {
     display: flex;
     gap: 8px;
+    flex-wrap: wrap;
 }
 
 .copy-link-btn {
