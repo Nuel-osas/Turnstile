@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turnstile</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+    <div id="app" class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Turnstile</h1>
+            <nav class="header-tabs">
+                <button class="tab-btn active" data-tab="access" title="Access">
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="8" cy="15" r="5"/>
+                        <path d="M11.5 11.5L17 6m0 0h4m-4 0v4"/>
+                    </svg>
+                    <span class="tab-label">Access</span>
+                </button>
+                <button class="tab-btn" data-tab="share" title="Share">
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 15V3m0 0l-4 4m4-4l4 4"/>
+                        <path d="M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/>
+                    </svg>
+                    <span class="tab-label">Share</span>
+                </button>
+            </nav>
+            <div class="wallet-section">
+                <button id="connectWalletBtn" class="btn btn-primary">Connect Wallet</button>
+                <div id="walletInfo" class="wallet-info" style="display: none;">
+                    <span id="walletAddress" class="wallet-address"></span>
+                    <button id="disconnectBtn" class="btn btn-secondary btn-sm">Disconnect</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Notification Area -->
+        <div id="notifications"></div>
+
+        <!-- Tab Panels -->
+        <main class="tab-content">
+            <!-- SHARE TAB -->
+            <section id="tab-share" class="tab-panel">
+                <!-- Create Channel (collapsible) -->
+                <button id="toggleCreateChannelBtn" class="btn btn-primary">+ New Channel</button>
+                <div id="createChannelForm" class="card card-narrow" style="display: none; margin-top: 12px;">
+                    <h3>Create Channel</h3>
+                    <div class="form-group">
+                        <label for="beneficiaryAddress">Creator Address</label>
+                        <input type="text" id="beneficiaryAddress" class="input" placeholder="0x..." readonly>
+                        <small class="help-text">Revenue from subscriptions goes to this address (your wallet)</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="priceInput">Subscription Price (SUI)</label>
+                        <input type="number" id="priceInput" class="input" placeholder="0.1" step="0.01" min="0.01">
+                    </div>
+                    <button id="createStationBtn" class="btn btn-primary" disabled>Create Channel</button>
+                </div>
+
+                <!-- My Channels (each channel has inline share + files) -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>My Channels</h3>
+                        <button id="refreshMyStationsBtn" class="btn btn-secondary btn-sm">Refresh</button>
+                    </div>
+                    <div id="myStations" class="channel-list"></div>
+                    <p id="noStationsMessage" class="help-text" style="display: none;">No channels yet. Create one above.</p>
+                </div>
+            </section>
+
+            <!-- ACCESS TAB -->
+            <section id="tab-access" class="tab-panel active">
+                <!-- Manual access options (hidden by default, toggled via buttons) -->
+                <div class="btn-group">
+                    <button id="toggleWalrusAccessBtn" class="btn btn-primary btn-sm">Walrus File &#9650;</button>
+                    <button id="toggleLocalFileBtn" class="btn btn-primary btn-sm">Local File &#9650;</button>
+                </div>
+
+                <!-- Access from Walrus (hidden by default) -->
+                <div id="walrusAccessSection" class="card card-narrow" style="display: none;">
+                    <h3>Access from Walrus</h3>
+                    <div class="form-group">
+                        <label for="walrusObjectIdInput">Walrus File ID</label>
+                        <input type="text" id="walrusObjectIdInput" class="input" placeholder="0x...">
+                    </div>
+                    <button id="fetchBlobBtn" class="btn btn-secondary" disabled>Fetch & Check Access</button>
+                    <div id="blobInfo" class="info-box" style="display: none;">
+                        <p><strong>Channel:</strong> <span id="blobPayStationId"></span></p>
+                        <p><strong>Price:</strong> <span id="blobPrice"></span> SUI</p>
+                        <p><strong>Expires:</strong> Epoch <span id="blobExpiry"></span></p>
+                    </div>
+                    <div id="blobDecryptStatus" class="info-box" style="display: none;"></div>
+                    <div class="btn-group" style="display: none;" id="blobDecryptActions">
+                        <button id="decryptBlobBtn" class="btn btn-primary" disabled>Access & Download</button>
+                        <button id="payAndDecryptBtn" class="btn btn-success" style="display: none;">Subscribe & Access</button>
+                    </div>
+                </div>
+                <div id="localFileSection" class="card card-narrow" style="display: none;">
+                    <h3>Access Local File</h3>
+                    <div class="form-group">
+                        <label for="encryptedFileInput">Shared File (.json)</label>
+                        <input type="file" id="encryptedFileInput" class="input" accept=".json">
+                    </div>
+                    <div id="decryptStatus" class="info-box" style="display: none;"></div>
+                    <div class="btn-group">
+                        <button id="decryptBtn" class="btn btn-primary" disabled>Access & Download</button>
+                        <button id="payForDecryptBtn" class="btn btn-success" style="display: none;">Subscribe & Access</button>
+                    </div>
+                </div>
+
+                <!-- My Subscriptions -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>My Subscriptions</h3>
+                        <button id="refreshCapabilitiesBtn" class="btn btn-secondary btn-sm">Refresh</button>
+                    </div>
+                    <div id="myCapabilities" class="subscription-list"></div>
+                    <p id="noCapabilitiesMessage" class="help-text" style="display: none;">No subscriptions yet. Subscribe to a channel to access files.</p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by <a href="https://seal-docs.wal.app/" target="_blank">Seal</a> &
+            <a href="https://docs.walrus.site/" target="_blank">Walrus</a></p>
+        </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "seal-pay-to-read-demo",
+  "version": "2.0.0",
+  "description": "Pay-to-read demo using Seal SDK for encrypted file access control",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@mysten/seal": "^0.9.6",
+    "@mysten/sui": "^1.45.0",
+    "@mysten/wallet-standard": "^0.19.0",
+    "@mysten/walrus": "^0.9.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "vite-plugin-singlefile": "^2.0.0",
+    "vite-plugin-top-level-await": "^1.6.0",
+    "vite-plugin-wasm": "^3.5.0"
+  }
+}
