@@ -26,8 +26,8 @@ Thank you for your interest in contributing! This project serves as an education
 
 2. **Clone your fork**:
    ```bash
-   git clone https://github.com/YOUR-USERNAME/seal-demo.git
-   cd seal-demo
+   git clone https://github.com/gdanezis/Turnstile.git
+   cd Turnstile
    ```
 
 3. **Install dependencies**:

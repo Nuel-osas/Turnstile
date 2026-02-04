@@ -148,7 +148,7 @@ See SECURITY.md for additional requirements before deploying with financial tran
 
 ---
 
-[Unreleased]: https://github.com/YOUR-USERNAME/seal-demo/compare/v2.0.0...HEAD
-[2.0.0]: https://github.com/YOUR-USERNAME/seal-demo/compare/v1.1.0...v2.0.0
-[1.1.0]: https://github.com/YOUR-USERNAME/seal-demo/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/YOUR-USERNAME/seal-demo/releases/tag/v1.0.0
+[Unreleased]: https://github.com/gdanezis/Turnstile/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/gdanezis/Turnstile/compare/v1.1.0...v2.0.0
+[1.1.0]: https://github.com/gdanezis/Turnstile/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/gdanezis/Turnstile/releases/tag/v1.0.0
