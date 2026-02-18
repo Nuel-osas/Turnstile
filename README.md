@@ -2,6 +2,10 @@
 
 A decentralized pay-to-access file sharing app built on [Sui](https://docs.sui.io/), [Seal](https://seal-docs.wal.app/), and [Walrus](https://docs.wal.app/). Creators set up channels with a subscription price, share encrypted files, and subscribers pay in SUI to access them.
 
+**Live app**: [turnstile.wal.app](https://turnstile.wal.app/) — hosted as a Walrus Site on mainnet.
+
+**Try it**: [Access an example file](https://turnstile.wal.app/?access=0x38c1217a67d340874844a6d8bddfbf19524cd9f678561cc5d5a1c76a912c6208) — subscribe to a channel with a tiny SUI payment, then decrypt and download the file.
+
 ## Features
 
 - **Channels**: Create pay-gated channels with a subscription price in SUI

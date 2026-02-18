@@ -95,9 +95,9 @@ async function init() {
     // Listen for hash changes
     window.addEventListener('hashchange', handleHashChange);
 
-    // Try to auto-connect wallet
+    // Try to auto-connect wallet (pass callback for late-registering wallets)
     try {
-        const account = await autoConnect();
+        const account = await autoConnect(onWalletConnected);
         if (account) {
             onWalletConnected(account);
         }

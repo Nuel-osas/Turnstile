@@ -99,27 +99,74 @@ export function isWalletConnected() {
 }
 
 /**
- * Auto-connect to last used wallet on page load
+ * Try to silently reconnect a wallet that was previously authorized.
+ * Uses { silent: true } to avoid showing a popup — the wallet will only
+ * return accounts if the site was previously authorized.
+ * @param {Object} wallet - Wallet object
+ * @returns {Object|null} Account if reconnected, null otherwise
  */
-export async function autoConnect() {
+async function trySilentConnect(wallet) {
+    // Check if wallet already has accounts (pre-populated for authorized sites)
+    if (wallet.accounts && wallet.accounts.length > 0) {
+        currentWallet = wallet;
+        currentAccount = wallet.accounts[0];
+        return currentAccount;
+    }
+
+    // Use silent: true to reconnect without user interaction
+    try {
+        const result = await wallet.features['standard:connect'].connect({ silent: true });
+        const accounts = result?.accounts;
+        if (accounts && accounts.length > 0) {
+            currentWallet = wallet;
+            currentAccount = accounts[0];
+            return currentAccount;
+        }
+    } catch (error) {
+        console.warn('Silent connect failed:', error);
+    }
+
+    return null;
+}
+
+/**
+ * Auto-connect to last used wallet on page load.
+ * Wallet extensions inject asynchronously, so if the wallet isn't available
+ * yet, we listen for registration events and connect when it appears.
+ * @param {Function} onConnected - Callback when auto-connect succeeds
+ */
+export async function autoConnect(onConnected) {
     const lastWalletName = localStorage.getItem('lastConnectedWallet');
     if (!lastWalletName) {
         return null;
     }
-    
-    const wallets = getAvailableWallets();
+
+    const registry = getWallets();
+    const wallets = registry.get();
     const wallet = wallets.find(w => w.name === lastWalletName);
-    
+
     if (wallet) {
-        try {
-            return await connectWallet(wallet);
-        } catch (error) {
-            console.warn('Failed to auto-connect:', error);
-            localStorage.removeItem('lastConnectedWallet');
-            return null;
-        }
+        const account = await trySilentConnect(wallet);
+        if (account) return account;
+        // connect() failed — don't remove localStorage, wallet may just need user action
+        return null;
     }
-    
+
+    // Wallet not found yet — listen for late registration
+    const unsubscribe = registry.on('register', async (...registered) => {
+        const match = registered.find(w => w.name === lastWalletName);
+        if (match) {
+            unsubscribe();
+            const account = await trySilentConnect(match);
+            if (account && onConnected) {
+                onConnected(account);
+            }
+        }
+    });
+
+    // Stop listening after 5 seconds to avoid leaking listeners
+    setTimeout(() => unsubscribe(), 5000);
+
     return null;
 }
 
